@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f4f1; --card: #fff; --ink: #18201b; --soft: #5b665f; --line: #dcdfd9;
+  --sign: #00674a; --act: #00674a; --act-ink: #fff; --bad: #a83413;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121513; --card: #1c211e; --ink: #ecf0ec; --soft: #9ea9a2; --line: #303733;
+    --act: #5fd0a7; --act-ink: #0b2219; --bad: #ff9a78; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 1.0625rem/1.45 -apple-system, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 34rem; margin: 0 auto;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(2rem + env(safe-area-inset-bottom)); }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 1rem 0; text-wrap: balance; }
+h2 { font-size: 1.25rem; margin: 2rem 0 .6rem; }
+h3 { font-size: 1.0625rem; margin: 1.75rem 0 .2rem; }
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+ol { padding-left: 1.3rem; } ol li { margin: .6rem 0; }
+
+/* The next departure, drawn like a freeway sign. */
+.sign { background: var(--sign); color: #fff; border-radius: 1.25rem; padding: 1.5rem 1.4rem;
+  box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 8px #fff; overflow-wrap: anywhere; }
+#hero-label, #hero-detail { font-weight: 500; }
+#hero-time { font-size: clamp(2.4rem, 13vw, 3.75rem); line-height: 1.1; font-weight: 700;
+  letter-spacing: -.02em; margin: .15rem 0 .5rem; font-variant-numeric: tabular-nums; }
+#hero-time.words { font-size: 1.75rem; letter-spacing: -.01em; }
+
+#events, #checks { background: var(--card); border-radius: 1rem; padding: 0 1rem; }
+#events > li, #checks > li { padding: .85rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+#events > li:first-child, #checks > li:first-child { border-top: 0; }
+#events .row { display: flex; gap: 1rem; justify-content: space-between; align-items: baseline; }
+#events .name { font-weight: 600; }
+#events .go { font-weight: 600; white-space: nowrap; color: var(--act); }
+#events .muted .go, #events .muted .name { color: var(--soft); text-decoration: line-through; }
+.hint, .sub { color: var(--soft); font-size: .9375rem; }
+.bad { color: var(--bad); }
+#checks b { display: block; }
+#checks button { margin-top: .6rem; }
+
+label { display: block; font-weight: 600; margin: 1rem 0 .3rem; }
+input, textarea { width: 100%; font: inherit; color: inherit; background: var(--card);
+  border: 1px solid var(--soft); border-radius: .7rem; padding: .7rem .8rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; align-items: end; }
+button { font: inherit; font-weight: 600; min-height: 2.75rem; padding: .5rem 1.1rem; border-radius: .7rem;
+  border: 1px solid var(--act); background: var(--act); color: var(--act-ink); cursor: pointer; }
+form > button { width: 100%; margin-top: 1.25rem; }
+button.quiet { background: none; color: var(--act); }
+button.link { border: 0; background: none; color: var(--act); padding: 0; min-height: 2.75rem; font-size: .9375rem; }
+button:disabled { opacity: .55; }
+:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
+#settings { margin-top: 2rem; }
+#settings > button { margin: .5rem .5rem 0 0; }
+summary { font-size: 1.25rem; font-weight: 700; padding: .5rem 0; cursor: pointer; }
+.code { font: .875rem/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; user-select: all;
+  -webkit-user-select: all; background: var(--card); border-radius: .7rem; padding: .7rem .8rem; margin-top: .5rem; }
+#notice { background: var(--ink); color: var(--bg); padding: .75rem 1rem; border-radius: .7rem; margin-bottom: 1rem; }
+#usage { margin-top: .75rem; }

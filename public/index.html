@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leave By</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leave By">
+<meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <p id="notice" role="status" hidden></p>
+
+  <section id="install" hidden>
+    <h1>Add Leave By to your home screen</h1>
+    <p>Alerts only work from the home screen app.</p>
+    <ol>
+      <li>Open this page in Safari on your iPhone.</li>
+      <li>Tap the Share button (a square with an arrow pointing up). You may need to tap the ••• button first.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      <li>Open Leave By from its new icon.</li>
+    </ol>
+    <button id="skip-install" class="quiet">Continue in the browser anyway</button>
+  </section>
+
+  <form id="login" hidden>
+    <h1>Leave By</h1>
+    <label for="passcode">Passcode</label>
+    <input id="passcode" type="password" autocomplete="current-password" required>
+    <button>Sign in</button>
+  </form>
+
+  <div id="app" hidden>
+    <section id="hero" class="sign" aria-live="polite">
+      <p id="hero-label"></p>
+      <p id="hero-time"></p>
+      <p id="hero-detail"></p>
+    </section>
+
+    <section id="setup">
+      <h2>Finish setting up</h2>
+      <ul id="checks"></ul>
+    </section>
+
+    <section>
+      <h2>Next 7 days</h2>
+      <ul id="events"></ul>
+    </section>
+
+    <details id="settings">
+      <summary>Settings</summary>
+      <form id="settings-form">
+        <label for="calendars">Calendars</label>
+        <textarea id="calendars" rows="2" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@gmail.com"></textarea>
+        <p class="hint">Your main calendar is your Gmail address. Put each extra calendar on its own line.</p>
+        <div class="pair">
+          <div><label for="buffer">Arrive early (min)</label><input id="buffer" type="number" inputmode="numeric" min="0" max="120"></div>
+          <div><label for="headsup">Heads-up (min)</label><input id="headsup" type="number" inputmode="numeric" min="0" max="120"></div>
+        </div>
+        <button>Save</button>
+      </form>
+      <h3>Helper address</h3>
+      <p class="hint">Share your Google calendar with this address.</p>
+      <p id="helper" class="code"></p>
+      <button class="quiet" data-copy="helper">Copy address</button>
+      <h3>Shortcut link</h3>
+      <p class="hint">Paste this into your iPhone Shortcut. Keep it private.</p>
+      <p id="shortcut-url" class="code"></p>
+      <button class="quiet" data-copy="shortcut-url">Copy link</button>
+      <h3>Tests</h3>
+      <button class="quiet" id="test-push">Send a test alert</button>
+      <button class="quiet" id="test-maps">Test live traffic</button>
+      <p id="usage" class="hint"></p>
+    </details>
+  </div>
+</main>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

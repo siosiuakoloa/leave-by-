@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.pem
+# never commit the Google key file
+*service-account*.json
+leave-by-*.json
